@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="pricing-header px-3 py-5 text-center bg-light mb-4">
+    <h1 class="display-4">Получатель рассылки</h1>
+</div>
+
+<div class="card" style="width: 50%; margin: auto;">
+    <div class="card-body">
+        <h5 class="card-title"><strong> Тема рассылки: </strong>{{newsletter.name}}</h5>
+        <p class="card-text"><strong>Дата первой отправки: </strong> {{newsletter.start_time}}</p>
+        <p class="card-text"><strong>Дата окончания отправки: </strong> {{newsletter.end_time}}</p>
+        <p class="card-text"><strong>Статус: </strong> {{newsletter.status}}</p>
+        <p class="card-text"> {{ newsletter.message }}</p>
+
+        {% if perms.mailing.change_newsletter %}
+        <a href="{% url 'mailing:newsletter_update' newsletter.pk %}" class="btn btn-secondary">Редактировать</a>
+        <a href="{% url 'mailing:newsletter_delete' newsletter.pk %}" class="btn btn-secondary">Удалить</a>
+        {% endif %}
+        <a href="{% url 'mailing:newsletter_list' %}" class="btn btn-secondary">Назад к списку</a>
+        {% if perms.mailing.change_newsletter %}
+<p>
+    <form action="{% url 'mailing:newsletter_sendmail' newsletter.id %}" method="post">
+       {% csrf_token %}
+    <button type="submit" class="btn btn-success">Отправить рассылку</button>
+    </form>
+</p>
+{% endif %}
+    </div>
+</div>
+
+{% endblock %}

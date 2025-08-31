@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="pricing-header px-3 py-5 text-center bg-light mb-4">
+    <h1 class="display-4">Получатель рассылки</h1>
+</div>
+
+<div class="card" style="width: 50%; margin: auto;">
+    <div class="card-body">
+        <h5 class="card-title"><strong>Полное имя: </strong> {{ mailing_recipient.first_name }} {{ mailing_recipient.last_name }} {{ mailing_recipient.surname }}</h5>
+        <p class="card-text"><strong>Email:</strong> {{ mailing_recipient.email }}</p>
+        <p class="card-text"> {{ mailing_recipient.comment }}</p>
+
+        {% if perms.mailing.change_mailingrecipient %}
+            <a href="{% url 'mailing:recipient_update' mailing_recipient.pk %}" class="btn btn-secondary">Редактировать</a>
+            <a href="{% url 'mailing:recipient_delete' mailing_recipient.pk %}" class="btn btn-secondary">Удалить</a>
+        {% endif %}
+        <a href="{% url 'mailing:recipient_list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="pricing-header px-3 py-5 text-center bg-light mb-4">
+    <h1 class="display-4">Управление клиентами</h1>
+</div>
+
+<div class="container">
+    <ul class="list-group list-group-flush">
+        {% for mailing_recipient in object_list %}
+        <li class="list-group-item mb-3">
+            <div class="card-body p-3 d-flex flex-column">
+                <h5 class="card-title mb-2">{{ mailing_recipient.first_name }} {{ mailing_recipient.last_name }}</h5>
+                <p class="card-text mb-2">{{ mailing_recipient.comment|truncatechars:150 }}</p>
+                <a href="{% url 'mailing:recipient_detail' mailing_recipient.pk %}">подробнее</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if perms.mailing_recipient.add_mailing_recipient %}
+    <div class="mt-4 text-start">
+        <a href="{% url 'mailing:recipient_create' %}" >Добавить получателя</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
