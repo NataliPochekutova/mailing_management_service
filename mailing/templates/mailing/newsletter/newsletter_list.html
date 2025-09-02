@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="pricing-header px-3 py-5 text-center bg-light mb-4">
+    <h1 class="display-4">Управление рассылками</h1>
+</div>
+
+<div class="container">
+    <ul class="list-group list-group-flush">
+        {% for newsletter in object_list %}
+        <li class="list-group-item mb-3">
+            <div class="card-body p-3 d-flex flex-column">
+                <h5 class="card-title mb-2">{{ newsletter.name }}</h5>
+                <p class="card-text mb-2"> Статус: {{ newsletter.status }}</p>
+                <a href="{% url 'mailing:newsletter_detail' newsletter.pk %}">подробнее</a>
+
+                {% if perms.mailing.can_disable_newsletter %}
+                    <form action="{% url 'mailing:disable_newsletter' newsletter.pk %}" method="post" class="mt-2">
+                        {% csrf_token %}
+                        {% if newsletter.status != 'complete' %}
+                        <button class="btn btn-secondary">Отключить рассылку</button>
+                        {% else %}
+                        <button class="btn btn-primary">Включить рассылку</button>
+                        {% endif %}
+                    </form>
+                {% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if perms.newsletter.add_newsletter %}
+    <div class="mt-4 text-start">
+        <a href="{% url 'mailing:newsletter_create' %}" >Добавить рассылку</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
